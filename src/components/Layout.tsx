@@ -27,7 +27,7 @@ export default function Layout() {
   const [notif, setNotif] = useState(false)
   const [menu, setMenu] = useState(false)
   useEffect(() => {
-    const theme = localStorage.getItem('theme') ?? 'dark'
+    const theme = localStorage.getItem('theme') ?? 'light'
     document.documentElement.classList.toggle('dark', theme === 'dark')
     const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setCmd((v) => !v) } }
     window.addEventListener('keydown', h)

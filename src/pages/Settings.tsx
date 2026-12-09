@@ -22,7 +22,7 @@ export default function Settings() {
   const [connected, setConnected] = useState<Record<string, boolean>>(Object.fromEntries(integ.map((x) => [x.n, x.on])))
   const [notif, setNotif] = useState<Record<string, boolean>>({ mention: true, assign: true, approval: true, digest: false, deadline: true, slack: true })
   const [saved, setSaved] = useState(false)
-  const [dark, setDark] = useState(() => (localStorage.getItem('theme') ?? 'dark') === 'dark')
+  const [dark, setDark] = useState(() => (localStorage.getItem('theme') ?? 'light') === 'dark')
   const toggleDark = (v: boolean) => {
     setDark(v)
     localStorage.setItem('theme', v ? 'dark' : 'light')

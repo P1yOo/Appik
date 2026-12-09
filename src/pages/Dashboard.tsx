@@ -18,10 +18,10 @@ export default function Dashboard() {
         <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-white via-white to-transparent" />
         <div className="relative">
           <div className="label text-mute">Make work neat.</div>
-          <h1 className="mt-1 text-[48px] font-semibold leading-[52px] tracking-tightest">Overview.</h1>
-          <p className="mt-1 text-[16px] text-mute">Your creative workspace at a glance.</p>
+          <h1 className="mt-1 text-[34px] font-semibold leading-9 tracking-tightest md:text-[48px] md:leading-[52px]">Overview.</h1>
+          <p className="mt-1 text-[15px] text-mute md:text-[16px]">Your creative workspace at a glance.</p>
         </div>
-        <span className="label absolute bottom-6 right-6 rounded-full bg-muted px-3 py-1.5">Q3 / Week 08</span>
+        <span className="label relative mt-3 inline-block rounded-full bg-muted px-3 py-1.5 md:absolute md:bottom-6 md:right-6 md:mt-0">Q3 / Week 08</span>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
