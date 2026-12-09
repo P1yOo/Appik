@@ -37,7 +37,7 @@ export function Tabs({ items, value, onChange }: { items: string[]; value: strin
 export function Dots({ value, total = 10, size = 8 }: { value: number; total?: number; size?: number }) {
   const filled = Math.round((value / 100) * total)
   return (
-    <div className="flex items-center gap-[6px]" aria-label={`${value}%`}>
+    <div className="flex flex-wrap items-center gap-[6px]" aria-label={`${value}%`}>
       {Array.from({ length: total }).map((_, i) => (
         <span key={i} style={{ width: size, height: size }} className={`rounded-full ${i < filled ? 'bg-ink' : 'bg-line'}`} />
       ))}

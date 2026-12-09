@@ -46,7 +46,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="card">
+        <div className="card min-w-0">
           <CardHeader title="Active Projects" right={<Link to="/projects">View all</Link>} />
           {projects.slice(0, 3).map((p) => (
             <Link to={`/projects/${p.id}`} key={p.id} className="block border-b border-line px-4 py-4 last:border-0 hover:bg-canvas">
@@ -55,7 +55,7 @@ export default function Dashboard() {
             </Link>
           ))}
         </div>
-        <div className="card">
+        <div className="card min-w-0">
           <CardHeader title="Upcoming Deadlines & My Tasks" right="03 priority" />
           {tasks.filter((t) => t.group !== 'Completed').slice(0, 4).map((t) => (
             <Link to={`/tasks/${t.id}`} key={t.id} className="flex items-center gap-3 border-b border-line px-4 py-3.5 last:border-0 hover:bg-canvas">
