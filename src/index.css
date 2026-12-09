@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  html, body, #root { height: 100%; }
+  html, body, #root { height: 100%; overflow-x: hidden; }
   body { @apply bg-canvas text-ink font-sans antialiased; font-size: 14px; line-height: 20px; }
   ::selection { background: #18181B; color: #fff; }
 }

@@ -71,7 +71,7 @@ export default function Layout() {
   )
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-full overflow-x-hidden">
       <div className="hidden lg:block">{side}</div>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)}>
@@ -79,7 +79,7 @@ export default function Layout() {
           <div className="relative h-full w-60" onClick={(e) => e.stopPropagation()}>{side}</div>
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         <header className="flex h-[62px] shrink-0 items-center gap-3 border-b border-line bg-white px-4 md:px-6">
           <button className="btn-ghost !px-2 lg:hidden" onClick={() => setOpen(true)}><Menu size={20} /></button>
           <div className="label hidden text-mute sm:block">{day} / <span className="text-ink">Workspace 01</span></div>

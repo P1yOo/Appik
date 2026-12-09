@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Modal, Popover, Field } from '../components/ui'
+import { Modal, Popover, Field, Dots } from '../components/ui'
 import { Calendar, Download, CheckCircle2, Clock, RefreshCw, Target } from 'lucide-react'
 import { PageHeader } from '../components/ui'
 
@@ -32,14 +32,29 @@ export default function Reports() {
       <div className="mb-4 grid gap-4 lg:grid-cols-[3fr_2fr]">
         <div className="card p-4">
           <div className="mb-1 flex flex-wrap justify-between gap-2"><h3 className="text-[18px] font-semibold tracking-tight">Deliverable Velocity (Completed vs. Approved)</h3>
-            <span className="label flex gap-3"><span><i className="mr-1 inline-block h-2 w-2 bg-ink" />Completed</span><span><i className="mr-1 inline-block h-2 w-2 bg-line" />Approved</span></span></div>
+            <span className="label flex gap-3"><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-ink" />Completed</span><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-mute" />Approved</span></span></div>
           <p className="text-[13px] text-mute">Weekly output across all active studio retainers</p>
-          <div className="mt-6 flex h-52 items-end justify-around border-b border-line">
-            {bars.map(([a, b], i) => (
-              <div key={i} className="flex flex-col items-center gap-2">
-                <div className="flex h-44 items-end gap-1.5"><div className="w-5 bg-ink" style={{ height: `${a}%` }} /><div className="w-5 bg-line" style={{ height: `${b}%` }} /></div>
-              </div>
-            ))}
+          <div className="mt-6 flex h-52 items-end justify-around border-b border-line pb-3">
+            {bars.map(([a, b], i) => {
+              const fillA = Math.round(a / 10)
+              const fillB = Math.round(b / 10)
+              return (
+                <div key={i} className="flex flex-col items-center gap-2">
+                  <div className="flex items-end gap-2">
+                    <div className="flex flex-col-reverse gap-1.5">
+                      {Array.from({ length: 10 }, (_, d) => (
+                        <span key={d} className={`h-2.5 w-2.5 rounded-full ${d < fillA ? 'bg-ink' : 'bg-line/60'}`} />
+                      ))}
+                    </div>
+                    <div className="flex flex-col-reverse gap-1.5">
+                      {Array.from({ length: 10 }, (_, d) => (
+                        <span key={d} className={`h-2.5 w-2.5 rounded-full ${d < fillB ? 'bg-mute' : 'bg-line/60'}`} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
           </div>
           <div className="flex justify-around pt-2">{bars.map((_, i) => <span key={i} className="label-sm text-mute">WK 0{i + 1}</span>)}</div>
         </div>
@@ -49,7 +64,7 @@ export default function Reports() {
           <div className="space-y-5">
             {dept.map(([n, v]) => (
               <div key={n}><div className="mb-1.5 flex justify-between text-[13px]"><span>{n}</span><span className="label num">{v}%</span></div>
-                <div className="h-1.5 rounded bg-line"><div className="h-1.5 rounded bg-ink" style={{ width: `${v}%` }} /></div></div>
+                <Dots value={v} total={16} size={6} /></div>
             ))}
           </div>
         </div>

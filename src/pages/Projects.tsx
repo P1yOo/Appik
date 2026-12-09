@@ -68,7 +68,7 @@ export default function Projects() {
                   <td className="px-4 py-3"><Link to={`/projects/${p.id}`} className="block font-medium">{p.name}<div className="text-[12px] font-normal text-mute">Client: {p.client}</div></Link></td>
                   <td className="px-4 py-3"><Chip>{p.category}</Chip></td>
                   <td className="px-4 py-3"><StatusBadge s={p.status} /></td>
-                  <td className="px-4 py-3"><div className="flex items-center gap-2"><div className="h-1 w-24 rounded bg-line"><div className="h-1 rounded bg-ink" style={{ width: `${p.progress}%` }} /></div><span className="label num">{p.progress}%</span></div></td>
+                  <td className="px-4 py-3"><div className="flex items-center gap-2"><Dots value={p.progress} size={6} /><span className="label num">{p.progress}%</span></div></td>
                   <td className="label num px-4 py-3 text-mute">{p.due}</td>
                   <td className="px-4 py-3"><AvatarStack list={p.team} /></td>
                   <td className="px-4 py-3 text-mute"><MoreHorizontal size={16} /></td>

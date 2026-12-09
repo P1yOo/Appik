@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Modal, Field } from '../components/ui'
 import { Link, useParams } from 'react-router-dom'
 import { Check, Calendar, FileText } from 'lucide-react'
-import { Chip, CardHeader } from '../components/ui'
+import { Chip, CardHeader, Dots } from '../components/ui'
 import { tasks } from '../data'
 
 const stages = ['In Progress', 'Internal Review', 'Client Approval', 'Completed']
@@ -60,7 +60,7 @@ export default function TaskDetail() {
 
           <div className="card">
             <CardHeader title="Subtasks & Deliverables" right={`${done} of ${subs.length} completed (${pct}%)`} />
-            <div className="h-1 bg-line"><div className="h-1 bg-ink transition-all" style={{ width: `${pct}%` }} /></div>
+            <div className="border-b border-line px-4 py-2"><Dots value={pct} total={16} size={6} /></div>
             {subs.map((s, i) => (
               <label key={s.l} className="flex cursor-pointer items-center gap-3 border-b border-line px-4 py-3 last:border-0">
                 <input type="checkbox" className="h-4 w-4 accent-ink" checked={s.d} onChange={() => setSubs(subs.map((x, j) => j === i ? { ...x, d: !x.d } : x))} />
